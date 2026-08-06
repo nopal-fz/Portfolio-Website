@@ -418,9 +418,9 @@ enum Category {
 
 --- 
 
-## 6. Current Progress (Handoff State — After Phase 4D + Polish, Aug 5 2026)
+## 6. Current Progress (Handoff State — After Phase 5: Deploy & Migration, Aug 6 2026)
 
-> Status: **Phase 1-4 + 4B (Design Token) + 4C (Adittya-style) + 4D (UI Simplification) + polish lanjutan SELESAI & verified** (Aug 2026). Site public + admin CMS lengkap, UI full DESIGN.md tokens, dark-only (tanpa theme toggle). `README.md` ditulis di root. **BELUM deploy/push GitHub** — nunggu perintah user.
+> Status: **Phase 1-4 + 4B + 4C + 4D + polish SELESAI & verified. Phase 5 (deploy + migrasi DB) SELESAI.** Site public + admin CMS lengkap, UI full DESIGN.md tokens, dark-only. **Migrasi SQLite → Supabase PostgreSQL + deploy Vercel DONE, LIVE di https://nopals-fz-portfolio.vercel.app.** Repo di GitHub `nopal-fz/Portfolio-Website`, history secret-scrubbed.
 
 ### Phase 4D: UI Simplification (Aug 2026) — SESUAI request user
 > User request 4 perubahan UI. Semua dieksekusi & verified.
@@ -455,6 +455,25 @@ enum Category {
 - **Rate limit login**: `src/app/api/auth/login/route.ts` — 5 percobaan/60 detik/IP (in-memory Map + purge), verified 429.
 - **`.gitignore`**: tambah `prisma/*.db` + `prisma/*.db-journal` (`.env*` sudah ada).
 - Server Actions `guard()` isAuthed di tiap CRUD (aman). HMAC session aman (timingSafeEqual, tamper-proof). Cookie httpOnly + lax.
+
+### Phase 5: Deploy & Migrasi Supabase (Aug 6 2026) — SELESAI
+> **Status: LIVE di https://nopals-fz-portfolio.vercel.app. Repo GitHub `nopal-fz/Portfolio-Website`. Vercel + Supabase PostgreSQL.**
+
+| # | Aksi | Detail |
+|---|---|---|
+| 1 | **Git init + commit + push** | Branch `main`; repo `github.com/nopal-fz/Portfolio-Website`; `.env`, `dev.db`, `build.log` tetap di-ignore |
+| 2 | **Migrasi SQLite → Supabase PostgreSQL** | `prisma/schema.prisma`: `provider = "postgresql"` + `directUrl = env("DIRECT_URL")`. `techStack` tetap `Json`. `prisma db push` + seed 6 project OK (techStack JSONB intact, verified). **Zero code change** |
+| 3 | **Env strategy dual URL** | Local `.env`: `DATABASE_URL` + `DIRECT_URL` = direct (port 5432). Vercel: `DATABASE_URL` = pooled (port 6543, `pgbouncer=true`), `DIRECT_URL` = direct (5432) — Prisma build pakai direct, runtime pakai pooled |
+| 4 | **Deploy Vercel** | Import repo → 5 env vars (`DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`) → live |
+| 5 | **Markdown revert** | `remark-breaks` di-uninstall, `@plugin typography` dihapus dari globals.css — kembali ke render markdown original. Gap paragraf = blank line (enter 2x) via prose default. **Package.json verifikasi valid** |
+| 6 | **Featured checkbox fix** | `z.coerce.boolean()` → `z.string().optional().transform(v => v === "true")` di `actions.ts` — `"false"` string sebelumnya selalu jadi `true`, sekarang benar |
+| 7 | **Profile photo** | `public/profile.png` (7.3MB) → `profile.jpg` 512×770 **88KB**; hero pakai `<Image>` `next/image` + `priority` + `object-cover` |
+| 8 | **Cleanup & secret scrub** | `.gitignore` + `build.log`, `CLAUDE.md`, `PHASE-4C-ADITTYA-STYLE.md`, `skills-lock.json`. `git filter-repo` scrub `adminopal123` dari seluruh history + force push (4 commit rewrite → `beaaaab`) |
+| 9 | **README rewrite** | English, stop-slop, env pakai placeholder, status deploy update. `AGENTS.md` redact test password |
+| 10 | **Header admin fix** | Header publik (Naufal ./Projects/Stack/Contact) di-`null` saat `pathname.startsWith("/admin")` — admin panel bersih |
+| 11 | **Speed Insights** | `@vercel/speed-insights` dipasang, `<SpeedInsights />` di `layout.tsx` |
+
+**Verified production:** home 200 (hero/badge/location), detail `/projects/agentic-rag-llamaindex` 200 + konten, `/admin` 307 guard, `profile.jpg` 200. Login prod pakai Vercel env vars (beda dari lokal — 401 utk cred lokal, verified).
 
 ### Token DESIGN.md — SUDAH diterapkan
 - Surface: `#000000` / `#0a0a0a` / `#161b22` / `#2d2d2d`
@@ -492,12 +511,11 @@ enum Category {
 - Filter projects CDP: 6 → 2 cards.
 - `next-themes` tidak ada di bundle; no `any` types.
 
-### Sisa opsional sebelum deploy publik
-1. **`ADMIN_PASSWORD`** (`.env`): sekarang TESTING (nilai di `.env`, jangan commit) — wajib ganti kuat sebelum deploy publik.
-2. **Deploy Vercel / VPS**: SQLite tidak persisten di Vercel → migrasi Supabase (PostgreSQL) atau pakai Node VPS. Env vars deploy: `AUTH_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DATABASE_URL`.
-3. **Foto profile asli**: `public/profile.png` BELUM ada (hero placeholder "NF"). Rekomendasi 512×512 persegi. Ganti `<ProfileImage />` di hero.tsx pakai `<Image>` next/image.
-4. **Lighthouse re-run** setelah deploy (target perf ≥90; angka lokal fluktuatif — perf 86 throttled / a11y 96 / BP 100 / SEO 100 terakhir).
-5. **Journey timeline**: di-skip, data karir pribadi belum tersedia — jangan fabricate.
+### Sisa opsional setelah deploy (Aug 6 2026)
+1. **Lighthouse re-run** di production (target ≥90; angka lokal terakhir: perf 86 throttled / a11y 96 / BP 100 / SEO 100).
+2. **Speed Insights data** — `@vercel/speed-insights` terpasang; perlu beberapa visit sebelum data muncul di dashboard Vercel.
+3. **Custom domain** (opsional) — user masih pakai `.vercel.app` bawaan; beli domain + connect di Settings → Domains untuk URL pendek.
+4. **Journey timeline**: di-skip, data karir pribadi belum tersedia — jangan fabricate.
 
 ### Phase 4C (Adittya-style) — selesai sebagian (Aug 2026)
 Lihat `PHASE-4C-ADITTYA-STYLE.md` untuk requirements lengkap.
