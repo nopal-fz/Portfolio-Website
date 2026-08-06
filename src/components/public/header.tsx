@@ -14,6 +14,9 @@ const NAV_LINKS = [
 export function Header() {
   const pathname = usePathname();
 
+  // ponytail: hide on admin routes — header is public-facing only
+  if (pathname.startsWith("/admin")) return null;
+
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (pathname === "/") {
       e.preventDefault();
