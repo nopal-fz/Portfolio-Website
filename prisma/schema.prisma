@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Category {
+  RAG_LLM
+  MLOPS
+  DATA_SCIENCE
+  AGENTS_BOTS
+}
+
+model Project {
+  id        String   @id @default(uuid())
+  title     String
+  slug      String   @unique
+  category  Category
+  summary   String
+  content   String
+  techStack Json
+  githubUrl String?
+  demoUrl   String?
+  featured  Boolean  @default(false)
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

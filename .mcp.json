@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/specification/main/schema/mcp.schema.json",
+  "mcpServers": {
+    "_comment": "=== Uncomment & fill env vars for the DB option you pick ===",
+
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-github-token>"
+      }
+    },
+
+    "supabase-postgres": {
+      "_comment": "Option A — Use when Supabase selected as database",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres"],
+      "env": {
+        "DATABASE_URL": "postgresql://postgres:<password>@db.<project-ref>.supabase.co:5432/postgres"
+      }
+    },
+
+    "sqlite": {
+      "_comment": "Option B — Use when local SQLite + Prisma selected",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sqlite"],
+      "env": {
+        "SQLITE_PATH": "./prisma/dev.db"
+      }
+    }
+  }
+}
