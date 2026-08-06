@@ -1,141 +1,122 @@
-# Naufal Faiz Nugraha — Portfolio & AI Engineering Hub
+# Naufal Faiz Nugraha — Portfolio
 
-Portfolio pribadi dan hub rekayasa AI milik **Naufal Faiz Nugraha**, berfokus pada pengembangan *Agentic RAG*, *LLM Applications*, *MLOps*, dan *Data Science*. Dibangun dengan teknologi modern berperforma tinggi dan berfokus pada desain minimalis dark-mode.
-
----
+Personal portfolio for Naufal Faiz Nugraha, an AI engineer working on Agentic RAG, LLM applications, MLOps, and data science. Dark-first design, minimal UI.
 
 ## Tech Stack
 
-| Kategori | Teknologi | Deskripsi |
+| Category | Tech | Role |
 |---|---|---|
-| **Framework** | Next.js 16 (App Router) | Server Components, Server Actions, Turbopack |
-| **Bahasa** | TypeScript (Strict) | Type safety penuh di seluruh lapisan aplikasi |
-| **Styling** | Tailwind CSS v4 | Styling modern, utility-first, performa tinggi |
-| **UI Components** | Shadcn UI & Lucide Icons | Komponen aksesibel dengan ikon vektor SVG |
-| **Database** | SQLite + Prisma v6 | ORM tangguh (WASM bug di v7 dihindari) |
-| **Autentikasi** | Custom HMAC-SHA256 | Keamanan mandiri tanpa dependensi auth eksternal |
-| **Validasi** | Zod & React Hook Form | Validasi input form client/server yang ketat |
-| **Markdown** | React Markdown + Highlight.js | Rendering artikel & studi kasus dengan syntax highlighting |
-| **Notifikasi** | Sonner | Toast notification elegan |
+| Framework | Next.js 16 (App Router) | Server Components, Server Actions, Turbopack |
+| Language | TypeScript (strict) | Type safety across the app |
+| Styling | Tailwind CSS v4 | Utility-first, dark-first tokens |
+| UI | Shadcn UI + Lucide Icons | Accessible components |
+| Database | PostgreSQL (Supabase) | Production data, Prisma ORM v6 |
+| Auth | Custom HMAC-SHA256 | Cookie-based session, no external auth dep |
+| Validation | Zod + React Hook Form | Client and server input validation |
+| Markdown | React Markdown + Highlight.js | Project detail rendering with syntax highlighting |
+| Notifications | Sonner | Toast notifications |
 
----
+## Features
 
-## Fitur Utama
+### Public site
+- Hero with availability badge, bio, resume CTA, location, social links
+- Project grid with instant category filter (All, RAG & LLM, MLOps, Data Science, Agents & Bots)
+- Project detail pages at `/projects/[slug]` with markdown rendering
+- Tech stack section, contact form, SEO metadata, sitemap, robots.txt, custom 404
 
-### 1. Sisi Publik (Public Visitors)
-- **Hero Section**: Badge aktif, judul profesi, bio ringkas, CTA (View Projects, Contact Me, Resume), serta informasi lokasi (*Sidoarjo, Indonesia*).
-- **Interactive Project Grid**: Filter kategori instan (`ALL`, `RAG & LLM`, `MLOps`, `Data Science`, `Agents & Bots`) dengan transisi halus.
-- **Project Detail Page (`/projects/[slug]`)**: Studi kasus mendalam menggunakan render markdown yang aman (tanpa raw HTML).
-- **Stack Section**: Menampilkan keahlian di bidang AI/ML, Backend, dan Data Engineering.
-- **Contact Form**: Formulir kontak interaktif langsung terintegrasi dengan penanganan state.
-- **SEO Optimal**: Metadata lengkap, `sitemap.ts`, `robots.txt`, custom `og.png`, dan halaman 404 kustom.
+### Admin CMS (`/admin`)
+- Login guarded by HMAC-signed cookie, timing-safe comparison
+- Rate limited login: 5 attempts per 60 seconds per IP
+- Full CRUD for projects via Server Actions
+- Live markdown preview in the editor
+- Protected routes redirect unauthenticated users to `/admin/login`
 
-### 2. Admin CMS (Protected Panel)
-- **Autentikasi Aman**: Login berbasis cookie httpOnly dengan penandatanganan HMAC-SHA256 dan perlindungan timing-safe.
-- **Rate Limiting Login**: Proteksi terhadap *brute-force* (maksimal 5 percobaan per 60 detik per IP, otomatis di-purge dari memori).
-- **Dashboard & CRUD Proyek**: Manajemen data proyek lengkap (tambah, edit, hapus) menggunakan Prisma ORM.
-- **Live Markdown Editor**: Editor penulisan studi kasus dengan pratinjau langsung (*live preview*).
-
----
-
-## Struktur Direktori
+## Directory Structure
 
 ```text
-C:\Web Porto Remake\
-├── prisma/               # Skema database SQLite dan file seed
-├── public/               # Aset statis (resume.pdf, og.png, robots.txt)
+├── prisma/               # Prisma schema and seed script
+├── public/               # Static assets (resume.pdf, og.png, robots.txt, profile.jpg)
 ├── src/
-│   ├── app/              # App Router (halaman publik, admin, API routes)
-│   ├── components/       # Komponen UI (admin, public,ui)
-│   ├── data/             # Data statis profil (`profile.ts`)
-│   ├── lib/              # Helper utilities (auth, db, project mapper, rate-limit)
-│   └── types/            # Definisi tipe TypeScript
-├── .env                  # Variabel lingkungan (lokal)
-├── package.json          # Dependensi dan skrip npm
-└── README.md             # Dokumentasi proyek
+│   ├── app/              # App Router: public pages, admin, API routes
+│   ├── components/       # UI components (admin, public, ui)
+│   ├── data/             # Static profile data (profile.ts)
+│   ├── lib/              # Auth, DB client, project mapper, rate limit
+│   └── types/            # TypeScript definitions
+├── .env                  # Local environment variables (gitignored)
+├── package.json
+└── README.md
 ```
 
----
+## Local Setup
 
-## Setup & Instalasi Lokal
-
-1. **Clone & Masuk Direktori**:
-   ```bash
-   cd "C:\Web Porto Remake"
-   ```
-
-2. **Instal Dependensi**:
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-3. **Konfigurasi `.env`**:
-   Pastikan file `.env` tersedia di root proyek dengan isi dasar:
+2. Create `.env` at the project root:
    ```env
-   DATABASE_URL="file:./dev.db"
-   ADMIN_USERNAME="admin"
-   ADMIN_PASSWORD="REDACTED"
-   AUTH_SECRET="<64-hex-string>"
+   DATABASE_URL="<database-connection-string>"
+   DIRECT_URL="<direct-database-connection-string>"
+   ADMIN_USERNAME="<admin-username>"
+   ADMIN_PASSWORD="<strong-password>"
+   AUTH_SECRET="<64-char-hex-string>"
    ```
 
-4. **Inisialisasi Database & Seed**:
+   Generate `AUTH_SECRET`:
    ```bash
-   npx prisma migrate deploy
+   openssl rand -hex 32
+   ```
+
+3. Sync the schema and seed data:
+   ```bash
+   npx prisma db push
    npm run db:seed
    ```
 
-5. **Jalankan Mode Development**:
+4. Run the dev server:
    ```bash
    npm run dev
    ```
-   Buka [http://localhost:3000](http://localhost:3000).
+   Open http://localhost:3000.
 
-6. **Build & Jalankan Production Preview**:
+5. Production build:
    ```bash
    npm run build
    npm start
    ```
 
----
+## Environment Variables
 
-## Konfigurasi Environment (`.env`)
-
-| Variabel | Keterangan | Status / Catatan |
+| Variable | Purpose | Notes |
 |---|---|---|
-| `DATABASE_URL` | Koneksi database SQLite | `file:./dev.db` (Lokal) |
-| `ADMIN_USERNAME` | Username login admin | Default: `admin` |
-| `ADMIN_PASSWORD` | Password login admin | Default: `REDACTED` (**Wajib diganti sebelum rilis publik**) |
-| `AUTH_SECRET` | Kunci rahasia HMAC | String 64-hex untuk tanda tangan token session |
+| `DATABASE_URL` | Database connection string | Local dev: SQLite file. Production: Supabase pooled connection |
+| `DIRECT_URL` | Direct connection for Prisma CLI | Required for PostgreSQL provider on Vercel builds |
+| `ADMIN_USERNAME` | Admin panel login | Keep this secret |
+| `ADMIN_PASSWORD` | Admin panel password | Use a strong password. Never commit it |
+| `AUTH_SECRET` | HMAC key for session signing | 64-char hex, random |
 
-> **Catatan Penting**: Next.js meng-inline variabel `process.env` saat proses build. Jika Anda mengubah file `.env`, wajib menjalankan ulang `npm run build` agar perubahan terbaca sempurna.
+Next.js inlines `process.env` at build time. After changing `.env`, rebuild before testing.
 
----
+## Deployment
 
-## Data & Konten
+Deployed on Vercel with Supabase PostgreSQL. The Prisma schema uses `provider = "postgresql"` with a `directUrl` for build-time migrations.
 
-- **Profil Utama**: Terpusat di `src/data/profile.ts` (nama, email, tautan sosial media, dan CV).
-- **Berkas Statis**: `public/resume.pdf` tersedia. (Foto profil menggunakan placeholder SVG "NF" di `public/`).
-- **Data Proyek**: Dikelola secara dinamis melalui database SQLite melalui panel Admin (`/admin`).
+Vercel env vars:
+- `DATABASE_URL`: Supabase pooled connection (port 6543)
+- `DIRECT_URL`: Supabase direct connection (port 5432)
+- `AUTH_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`: same values as local
 
----
+Set these in Project → Settings → Environment Variables, then redeploy.
 
-## Panduan Deployment
+## Technical Notes
 
-Karena menggunakan **SQLite**, penyimpanan berkas database tidak bersifat persisten di platform *serverless* murni seperti Vercel. Pilihan deployment yang disarankan:
-1. **Node.js VPS (Ubuntu / Docker / PM2)**: Sangat direkomendasikan karena SQLite berjalan secara optimal sebagai file lokal dengan performa tinggi.
-2. **Vercel + Cloud DB (Supabase / Postgres)**: Memerlukan migrasi penyedia database dari SQLite ke PostgreSQL pada skema Prisma.
+- Prisma pinned to v6. Do not upgrade to v7.
+- `techStack` is stored as `Json` and cast to `string[]` in `src/lib/project.ts`.
+- Session cookie is `httpOnly`, `sameSite: lax`. The `secure` flag follows the request protocol (`x-forwarded-proto`).
+- Run `npx eslint src` to check code quality.
+- Never edit `package.json` with PowerShell `ConvertTo-Json` + `Set-Content`. It corrupts the encoding (BOM).
 
----
+## Status
 
-## Catatan Teknis & Regresi
-- **Prisma**: Dikunci pada versi `v6` (hindari `v7` karena isu WASM).
-- **TechStack Casting**: Kolom `techStack` disimpan sebagai format `Json` di SQLite dan dicasting otomatis menjadi `string[]` melalui `src/lib/project.ts`.
-- **Auth Security**: Cookie diatur sebagai `httpOnly`, `sameSite: lax`, dengan atribut `secure` mengikuti protokol aktif (`x-forwarded-proto`).
-- **Linter**: Gunakan `npx eslint src` untuk memeriksa kualitas kode.
-- **PowerShell**: Hindari manipulasi `package.json` menggunakan `ConvertTo-Json` + `Set-Content` langsung agar tidak merusak encoding BOM.
-
----
-
-## Status Proyek
-- **Fase 1-4D**: Selesai dan terverifikasi penuh.
-- **Status Deploy**: Menunggu konfigurasi server produksi.
+Public site and admin CMS are complete and deployed. Live at https://nopals-fz-portfolio.vercel.app.

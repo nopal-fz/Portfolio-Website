@@ -451,7 +451,7 @@ enum Category {
 | 9 | **README.md** ditulis lengkap di root | `README.md` (BARU) |
 
 ### Security (Aug 5 2026)
-- **Admin cred**: `.env` → `ADMIN_USERNAME=admin`, `ADMIN_PASSWORD=REDACTED` (TESTING — wajib diganti sebelum deploy publik).
+- **Admin cred**: `.env` → `ADMIN_USERNAME` / `ADMIN_PASSWORD` di env (nilai jangan commit; wajib password kuat sebelum deploy publik).
 - **Rate limit login**: `src/app/api/auth/login/route.ts` — 5 percobaan/60 detik/IP (in-memory Map + purge), verified 429.
 - **`.gitignore`**: tambah `prisma/*.db` + `prisma/*.db-journal` (`.env*` sudah ada).
 - Server Actions `guard()` isAuthed di tiap CRUD (aman). HMAC session aman (timingSafeEqual, tamper-proof). Cookie httpOnly + lax.
@@ -488,12 +488,12 @@ enum Category {
 - Home 200: Hero (badge, h1 "Naufal Faiz", CTA, social, avatar + lokasi "Sidoarjo, Indonesia") → Projects + filter → Stack → Contact → footer "© 2026 Naufal Faiz Nugraha".
 - Navbar logo "Naufal ." (`navName`); klik → smooth scroll top (home) / navigate home (detail page) — verified CDP.
 - Detail page 200, `/nope` 404 custom, sitemap/robots/og.png/resume.pdf 200.
-- Admin: unauth 307, login admin/REDACTED 200, rate limit 429 setelah 5x gagal, logout OK, sidebar active state benar (Dashboard vs Projects).
+- Admin: unauth 307, login admin/**redacted** 200, rate limit 429 setelah 5x gagal, logout OK, sidebar active state benar (Dashboard vs Projects).
 - Filter projects CDP: 6 → 2 cards.
 - `next-themes` tidak ada di bundle; no `any` types.
 
 ### Sisa opsional sebelum deploy publik
-1. **`ADMIN_PASSWORD`** (`.env`): sekarang `REDACTED` (TESTING) — wajib ganti kuat sebelum deploy.
+1. **`ADMIN_PASSWORD`** (`.env`): sekarang TESTING (nilai di `.env`, jangan commit) — wajib ganti kuat sebelum deploy publik.
 2. **Deploy Vercel / VPS**: SQLite tidak persisten di Vercel → migrasi Supabase (PostgreSQL) atau pakai Node VPS. Env vars deploy: `AUTH_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DATABASE_URL`.
 3. **Foto profile asli**: `public/profile.png` BELUM ada (hero placeholder "NF"). Rekomendasi 512×512 persegi. Ganti `<ProfileImage />` di hero.tsx pakai `<Image>` next/image.
 4. **Lighthouse re-run** setelah deploy (target perf ≥90; angka lokal fluktuatif — perf 86 throttled / a11y 96 / BP 100 / SEO 100 terakhir).
