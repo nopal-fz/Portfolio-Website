@@ -49,7 +49,14 @@ prisma/*.db-journal
 # local build artifacts
 build.log
 
-# dev notes / one-off phase docs (kept local, not committed)
-CLAUDE.md
-PHASE-4C-ADITTYA-STYLE.md
-skills-lock.json
+# AI / Vibe Coding Metadata
+.ai/
+.agents/
+.claude/
+.opencode/
+.windsurf/
+AGENTS.md
+PRD.md
+SKILLS.md
+DESIGN.md
+*.log
