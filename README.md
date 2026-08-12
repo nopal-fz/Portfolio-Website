@@ -1,4 +1,4 @@
-# Naufal Faiz Nugraha — Portfolio
+# Naufal Faiz Nugraha - Portfolio
 
 Personal portfolio for Naufal Faiz Nugraha, an AI engineer working on Agentic RAG, LLM applications, MLOps, and data science. Dark-first design, minimal UI.
 
