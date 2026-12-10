@@ -26,14 +26,6 @@ export const experience: ExperienceEntry[] = [
     tags: ["Python", "Excel", "Product analytics"],
   },
   {
-    period: "Aug 2023 — Jun 2027 (exp.)",
-    role: "B.Sc. Data Science",
-    org: "Universitas Negeri Surabaya",
-    description:
-      "GPA 3.6 / 4.00. Thesis: comparing Transformer encoders for Indonesian clickbait detection, with failure diagnosis and explainability.",
-    tags: [],
-  },
-  {
     period: "May 2023 — Jun 2023",
     role: "Data Science Bootcamp",
     org: "PKS Digital School",

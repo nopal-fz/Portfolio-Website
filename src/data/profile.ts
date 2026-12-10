@@ -11,9 +11,10 @@ export const PROFILE = {
     resume: "/resume.pdf",
   },
   about: [
-    "I study Data Science at Universitas Negeri Surabaya and have interned as a data analyst at BPS Sidoarjo and Sherpa Academy. The part of the work I care about most comes after a model trains: evaluating it honestly, turning its output into a decision someone can defend, and serving it behind an API that keeps working.",
-    "Recently that meant a corrective RAG system over my university's academic handbook, a credit scoring pipeline on 307,511 loan applicants, and the analysis of a real 64,000-customer email experiment.",
+    "I'm a data scientist and AI engineer based in Sidoarjo, Indonesia. I work across the whole life of a model: framing the problem, building the data pipeline, training and evaluating honestly, and shipping it behind an API that keeps working.",
+    "Most of my recent work sits in two places: LLM applications that are measured before they ship, and classic data science problems such as risk modeling and experimentation, where a model is only useful once it turns into a decision.",
   ],
+  timezone: "Asia/Jakarta",
 } as const;
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nopals-fz-portfolio.vercel.app";

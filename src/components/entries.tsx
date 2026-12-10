@@ -2,92 +2,64 @@ import type { ExperienceEntry } from "@/data/experience";
 import type { Project } from "@/data/projects";
 import { ArrowUpRight } from "@/components/icons";
 
-/** Hover backdrop shared by experience and project cards (large screens only). */
-function Backdrop() {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-lg transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-accent/[0.045]"
-    />
-  );
-}
-
-function Tags({ tags }: { tags: string[] }) {
+function Stack({ tags }: { tags: string[] }) {
   if (!tags.length) return null;
   return (
-    <ul className="mt-3 flex flex-wrap gap-2" aria-label="Technologies used">
-      {tags.map((t) => (
-        <li key={t} className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium leading-5 text-accent">
-          {t}
-        </li>
-      ))}
-    </ul>
+    <p className="mt-3 font-mono text-xs text-muted">
+      <span className="sr-only">Technologies: </span>
+      {tags.join(" / ")}
+    </p>
   );
 }
 
-const hoverDim = "group relative transition-all motion-reduce:transition-none lg:hover:!opacity-100 lg:group-hover/list:opacity-50";
-
-export function ExperienceCard({ e }: { e: ExperienceEntry }) {
-  const heading = (
-    <>
-      {e.role} · {e.org}
-      {e.url && (
-        <ArrowUpRight className="ml-1 inline-block size-3.5 shrink-0 translate-y-px transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" />
-      )}
-    </>
-  );
+/** One stop on the experience timeline: a dot on the rail, date, role, details. */
+export function TimelineItem({ e }: { e: ExperienceEntry }) {
   return (
-    <li>
-      <div className={`${hoverDim} grid gap-2 sm:grid-cols-8 sm:gap-6`}>
-        <Backdrop />
-        <p className="z-10 mt-1 text-xs font-semibold uppercase tracking-wide text-muted sm:col-span-2">
-          {e.period}
-        </p>
-        <div className="z-10 sm:col-span-6">
-          <h3 className="font-medium leading-snug text-foreground transition-colors group-hover:text-accent">
-            {e.url ? (
-              <a href={e.url} target="_blank" rel="noreferrer noopener">
-                <span aria-hidden="true" className="absolute -inset-x-4 -inset-y-2.5 hidden rounded lg:-inset-x-6 lg:-inset-y-4 lg:block" />
-                {heading}
-              </a>
-            ) : (
-              heading
-            )}
-          </h3>
-          <p className="mt-2 text-sm leading-normal">{e.description}</p>
-          <Tags tags={e.tags} />
-        </div>
-      </div>
+    <li className="group relative pl-8">
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-2 size-[9px] -translate-x-1/2 rounded-full border border-muted bg-background transition-colors duration-300 group-hover:border-accent group-hover:bg-accent motion-reduce:transition-none"
+      />
+      <p className="font-mono text-xs text-muted">{e.period}</p>
+      <h3 className="mt-1.5 font-medium leading-snug text-foreground transition-colors group-hover:text-accent">
+        {e.role} <span className="text-body">· {e.org}</span>
+      </h3>
+      <p className="mt-2 text-sm leading-normal">{e.description}</p>
+      <Stack tags={e.tags} />
     </li>
   );
 }
 
-export function ProjectCard({ p }: { p: Project }) {
+export function ProjectCard({ p, index }: { p: Project; index: number }) {
   return (
-    <li>
-      <div className={hoverDim}>
-        <Backdrop />
-        <div className="z-10">
-          <h3 className="font-medium leading-snug text-foreground transition-colors group-hover:text-accent">
-            <a href={p.repo} target="_blank" rel="noreferrer noopener" aria-label={`${p.title} (GitHub repository)`}>
-              <span aria-hidden="true" className="absolute -inset-x-4 -inset-y-2.5 hidden rounded lg:-inset-x-6 lg:-inset-y-4 lg:block" />
+    <li className="group relative rounded-xl border border-line bg-surface/40 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface motion-reduce:transition-none sm:p-6">
+      <div className="flex items-baseline gap-4">
+        <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-heading text-lg font-semibold leading-snug text-foreground">
+            <a href={p.repo} target="_blank" rel="noreferrer noopener" className="after:absolute after:inset-0 after:rounded-xl">
               {p.title}
-              <ArrowUpRight className="ml-1 inline-block size-3.5 translate-y-px transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+              <ArrowUpRight className="ml-1.5 inline-block size-4 translate-y-px text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent motion-reduce:transition-none" />
+              <span className="sr-only"> (GitHub repository)</span>
             </a>
           </h3>
           <p className="mt-2 text-sm leading-normal">{p.description}</p>
-          {p.demo && (
-            <a
-              href={p.demo}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="relative z-20 mt-2 inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-accent"
-            >
-              Live demo
-              <ArrowUpRight className="size-3.5" />
-            </a>
-          )}
-          <Tags tags={p.tags} />
+          <div className="flex flex-wrap items-center justify-between gap-x-4">
+            <Stack tags={p.tags} />
+            {p.demo && (
+              <a
+                href={p.demo}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="relative z-10 mt-3 inline-flex items-center gap-1 font-mono text-xs font-medium text-accent hover:underline"
+              >
+                live demo
+                <ArrowUpRight className="size-3" />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </li>
@@ -97,14 +69,12 @@ export function ProjectCard({ p }: { p: Project }) {
 export function ProjectRow({ p }: { p: Project }) {
   return (
     <li className="border-t border-line last:border-b">
-      <a
-        href={p.repo}
-        target="_blank"
-        rel="noreferrer noopener"
-        className="group flex flex-col gap-1 py-3.5 transition-[padding] duration-200 hover:pl-2 motion-reduce:transition-none"
-      >
-        <span className="font-medium text-foreground transition-colors group-hover:text-accent">{p.title}</span>
-        <span className="text-sm">{p.description}</span>
+      <a href={p.repo} target="_blank" rel="noreferrer noopener" className="group flex items-start justify-between gap-6 py-4">
+        <span className="min-w-0">
+          <span className="block font-medium text-foreground transition-colors group-hover:text-accent">{p.title}</span>
+          <span className="mt-1 block text-sm">{p.description}</span>
+        </span>
+        <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent motion-reduce:transition-none" />
       </a>
     </li>
   );

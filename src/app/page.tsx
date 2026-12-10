@@ -2,9 +2,12 @@ import Link from "next/link";
 import { PROFILE } from "@/data/profile";
 import { experience } from "@/data/experience";
 import { featuredProjects, otherProjects } from "@/data/projects";
+import { Background } from "@/components/background";
+import { LocalTime } from "@/components/local-time";
+import { Reveal } from "@/components/reveal";
+import { ScrambleText } from "@/components/scramble-text";
 import { SectionNav } from "@/components/section-nav";
-import { Spotlight } from "@/components/spotlight";
-import { ExperienceCard, ProjectCard, ProjectRow } from "@/components/entries";
+import { ProjectCard, ProjectRow, TimelineItem } from "@/components/entries";
 import { ArrowUpRight, GitHubIcon, LinkedInIcon, MailIcon, ResumeIcon } from "@/components/icons";
 
 const socials = [
@@ -14,12 +17,30 @@ const socials = [
   { label: "Résumé (PDF)", href: PROFILE.links.resume, Icon: ResumeIcon },
 ];
 
-function SectionHeading({ children }: { children: React.ReactNode }) {
-  // sticky label on phones; visually hidden on large screens, where the sidebar nav names the section
+function SectionHeading({ index, children }: { index: number; children: React.ReactNode }) {
+  // sticky on phones so the reader knows where they are; a quiet label on large screens
   return (
-    <div className="sticky top-0 z-20 -mx-6 mb-4 bg-background/80 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only">
-      <h2 className="text-sm font-semibold uppercase tracking-widest text-foreground">{children}</h2>
+    <div className="sticky top-0 z-20 -mx-6 mb-6 bg-background/80 px-6 py-4 backdrop-blur md:-mx-12 md:px-12 lg:static lg:mx-0 lg:mb-8 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+      <h2 className="flex items-center gap-3 font-mono text-xs text-muted">
+        <span className="text-accent">0{index}</span>
+        <span className="uppercase tracking-widest">{children}</span>
+        <span aria-hidden="true" className="h-px flex-1 bg-line" />
+      </h2>
     </div>
+  );
+}
+
+function TextLink({ href, children, external }: { href: string; children: React.ReactNode; external?: boolean }) {
+  return (
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noreferrer noopener" : undefined}
+      className="group inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-accent"
+    >
+      {children}
+      <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+    </a>
   );
 }
 
@@ -32,15 +53,18 @@ export default function HomePage() {
       >
         Skip to content
       </a>
-      <Spotlight />
+      <Background />
       <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-16 lg:py-0">
-        <div className="lg:flex lg:justify-between lg:gap-4">
-          <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[46%] lg:flex-col lg:justify-between lg:py-24">
+        <div className="lg:flex lg:justify-between lg:gap-12">
+          <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[44%] lg:flex-col lg:justify-between lg:py-24">
             <div>
-              <h1 className="font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                <Link href="/">{PROFILE.name}</Link>
+              <LocalTime place={PROFILE.location} timeZone={PROFILE.timezone} />
+              <h1 className="mt-6 font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                <Link href="/">
+                  <ScrambleText text={PROFILE.name} />
+                </Link>
               </h1>
-              <p className="mt-3 text-lg font-medium tracking-tight text-foreground sm:text-xl">{PROFILE.title}</p>
+              <p className="mt-3 text-lg font-medium text-foreground sm:text-xl">{PROFILE.title}</p>
               <p className="mt-4 max-w-xs leading-normal">{PROFILE.tagline}</p>
               <SectionNav />
             </div>
@@ -53,67 +77,65 @@ export default function HomePage() {
                     rel={href.startsWith("http") ? "noreferrer noopener" : undefined}
                     aria-label={label}
                     title={label}
-                    className="block text-muted transition hover:-translate-y-0.5 hover:text-foreground motion-reduce:transition-none"
+                    className="block text-muted transition hover:-translate-y-0.5 hover:text-accent motion-reduce:transition-none"
                   >
-                    <Icon className="size-6" />
+                    <Icon className="size-[22px]" />
                   </a>
                 </li>
               ))}
             </ul>
           </header>
 
-          <main id="content" className="pt-24 lg:w-[54%] lg:py-24">
-            <section id="about" aria-label="About me" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
-              <SectionHeading>About</SectionHeading>
-              <div className="space-y-4">
+          <main id="content" className="pt-20 lg:w-[56%] lg:py-24">
+            <section id="about" aria-label="About me" className="mb-20 scroll-mt-16 lg:mb-32 lg:scroll-mt-24">
+              <SectionHeading index={1}>About</SectionHeading>
+              <Reveal className="space-y-4">
                 {PROFILE.about.map((p) => (
                   <p key={p.slice(0, 24)}>{p}</p>
                 ))}
-              </div>
+              </Reveal>
             </section>
 
-            <section id="experience" aria-label="Experience and education" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
-              <SectionHeading>Experience</SectionHeading>
-              <ol className="group/list space-y-12">
-                {experience.map((e) => (
-                  <ExperienceCard key={e.role + e.org} e={e} />
-                ))}
-              </ol>
-              <a
-                href={PROFILE.links.resume}
-                className="group mt-12 inline-flex items-center gap-1 font-semibold text-foreground hover:text-accent"
-              >
-                View full résumé
-                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" />
-              </a>
+            <section id="experience" aria-label="Experience" className="mb-20 scroll-mt-16 lg:mb-32 lg:scroll-mt-24">
+              <SectionHeading index={2}>Experience</SectionHeading>
+              <Reveal>
+                <ol className="ml-1 space-y-10 border-l border-line">
+                  {experience.map((e) => (
+                    <TimelineItem key={e.role + e.org} e={e} />
+                  ))}
+                </ol>
+                <div className="mt-10">
+                  <TextLink href={PROFILE.links.resume}>View full résumé</TextLink>
+                </div>
+              </Reveal>
             </section>
 
-            <section id="projects" aria-label="Selected projects" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
-              <SectionHeading>Projects</SectionHeading>
-              <ul className="group/list space-y-12">
-                {featuredProjects.map((p) => (
-                  <ProjectCard key={p.title} p={p} />
-                ))}
-              </ul>
-              <h3 className="mt-16 mb-2 text-sm font-semibold uppercase tracking-widest text-foreground">More projects</h3>
-              <ul>
-                {otherProjects.map((p) => (
-                  <ProjectRow key={p.title} p={p} />
-                ))}
-              </ul>
-              <a
-                href={PROFILE.links.githubRepos}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="group mt-6 inline-flex items-center gap-1 font-semibold text-foreground hover:text-accent"
-              >
-                View all projects on GitHub
-                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" />
-              </a>
+            <section id="projects" aria-label="Projects" className="mb-20 scroll-mt-16 lg:mb-32 lg:scroll-mt-24">
+              <SectionHeading index={3}>Projects</SectionHeading>
+              <Reveal>
+                <ul className="space-y-4">
+                  {featuredProjects.map((p, i) => (
+                    <ProjectCard key={p.title} p={p} index={i} />
+                  ))}
+                </ul>
+              </Reveal>
+              <Reveal className="mt-14">
+                <h3 className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">More projects</h3>
+                <ul>
+                  {otherProjects.map((p) => (
+                    <ProjectRow key={p.title} p={p} />
+                  ))}
+                </ul>
+                <div className="mt-6">
+                  <TextLink href={PROFILE.links.githubRepos} external>
+                    View all projects on GitHub
+                  </TextLink>
+                </div>
+              </Reveal>
             </section>
 
-            <footer className="max-w-md pb-16 text-sm text-muted sm:pb-0">
-              Built with Next.js and Tailwind CSS, deployed on Vercel. Type set in Space Grotesk and Inter.
+            <footer className="pb-16 font-mono text-xs text-muted sm:pb-0">
+              © 2026 {PROFILE.name} · built with Next.js, deployed on Vercel
             </footer>
           </main>
         </div>
