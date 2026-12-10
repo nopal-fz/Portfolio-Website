@@ -5,7 +5,6 @@ import { featuredProjects, otherProjects } from "@/data/projects";
 import { Background } from "@/components/background";
 import { LocalTime } from "@/components/local-time";
 import { Reveal } from "@/components/reveal";
-import { ScrambleText } from "@/components/scramble-text";
 import { SectionNav } from "@/components/section-nav";
 import { ProjectCard, ProjectRow, TimelineItem } from "@/components/entries";
 import { ArrowUpRight, GitHubIcon, LinkedInIcon, MailIcon, ResumeIcon } from "@/components/icons";
@@ -63,7 +62,7 @@ export default function HomePage() {
               </div>
               <h1 style={{ animationDelay: "80ms" }} className="enter mt-6 font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
                 <Link href="/">
-                  <ScrambleText text={PROFILE.name} />
+                  {PROFILE.name}
                 </Link>
               </h1>
               <p style={{ animationDelay: "180ms" }} className="enter mt-3 text-lg font-medium text-foreground sm:text-xl">
