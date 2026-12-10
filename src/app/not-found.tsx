@@ -1,22 +1,14 @@
 import Link from "next/link";
-import { ArrowLeft, FileQuestion } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
-      <FileQuestion className="size-16 text-muted-foreground/50" />
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">404 — Page not found</h1>
-        <p className="text-muted-foreground">
-          The page you&apos;re looking for doesn&apos;t exist or has been moved.
-        </p>
-      </div>
-      <Button asChild>
-        <Link href="/">
-          <ArrowLeft className="size-4" /> Back to Home
-        </Link>
-      </Button>
-    </div>
+    <main className="mx-auto flex min-h-screen max-w-screen-sm flex-col justify-center px-6">
+      <p className="text-sm font-semibold uppercase tracking-widest text-muted">404</p>
+      <h1 className="mt-3 font-heading text-4xl font-semibold tracking-tight text-foreground">Page not found</h1>
+      <p className="mt-4">The page you were looking for does not exist.</p>
+      <Link href="/" className="mt-8 font-semibold text-foreground hover:text-accent">
+        ← Back to home
+      </Link>
+    </main>
   );
 }

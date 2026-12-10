@@ -1,7 +1,0 @@
-User-Agent: *
-Allow: /
-
-# Admin panel not indexed
-Disallow: /admin/
-
-Sitemap: https://nopal-fz.vercel.app/sitemap.xml
