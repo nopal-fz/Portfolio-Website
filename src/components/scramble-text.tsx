@@ -32,10 +32,15 @@ export function ScrambleText({ text, duration = 900 }: { text: string; duration?
     return () => cancelAnimationFrame(frame);
   }, [text, duration]);
 
+  // The real text reserves the space (invisible); the scrambled copy is laid over it,
+  // so wider random glyphs never push the layout around while it decodes.
   return (
     <>
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true">{shown}</span>
+      <span aria-hidden="true" className="relative inline-block">
+        <span className="invisible">{text}</span>
+        <span className="absolute inset-0 overflow-hidden whitespace-nowrap">{shown}</span>
+      </span>
     </>
   );
 }

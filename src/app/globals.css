@@ -8,6 +8,7 @@
   --color-muted: #8a8d93;
   --color-accent: #f0b35a;
   --color-line: #1f2228;
+  --color-aurora: #5b7cfa;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
@@ -20,7 +21,7 @@ html {
 }
 
 body {
-  /* no background here: html paints it, so the fixed dot-grid layer behind the content stays visible */
+  /* no background here: html paints it, so the fixed backdrop layer behind the content stays visible */
   color: var(--color-body);
 }
 
@@ -35,27 +36,41 @@ body {
   border-radius: 4px;
 }
 
-/* Dot grid: a faint layer everywhere, a brighter copy revealed around the cursor. */
-.dot-grid {
-  background-image: radial-gradient(circle at center, rgb(255 255 255 / 0.09) 1px, transparent 1.5px);
-  background-size: 28px 28px;
+/* Aurora: two blurred lights drifting slowly behind everything. */
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(14vw, 6vh) scale(1.15); }
 }
-.dot-grid-lit {
-  background-image: radial-gradient(circle at center, color-mix(in srgb, var(--color-accent) 75%, transparent) 1.2px, transparent 1.8px);
-  background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(240px circle at var(--x, -999px) var(--y, -999px), black, transparent 75%);
-  mask-image: radial-gradient(240px circle at var(--x, -999px) var(--y, -999px), black, transparent 75%);
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-10vw, -8vh) scale(0.95); }
+}
+.aurora-a { animation: drift-a 22s ease-in-out infinite; }
+.aurora-b { animation: drift-b 26s ease-in-out infinite; }
+
+/* Cursor glow: a soft light that follows the pointer. */
+.cursor-glow {
+  background: radial-gradient(520px circle at var(--x, -999px) var(--y, -999px), rgb(240 179 90 / 0.07), transparent 70%);
 }
 
-/* Sections fade up once as they enter the viewport. */
+/* Staggered entrance on load: blur to sharp, rising slightly. Delay set per element. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.enter { animation: rise-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Sections below the fold do the same the first time they scroll into view. */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  filter: blur(6px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.8s ease;
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+  filter: blur(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,9 +80,15 @@ body {
   .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
-  .dot-grid-lit {
+  .enter,
+  .aurora-a,
+  .aurora-b {
+    animation: none;
+  }
+  .cursor-glow {
     display: none;
   }
 }

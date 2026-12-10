@@ -58,17 +58,25 @@ export default function HomePage() {
         <div className="lg:flex lg:justify-between lg:gap-12">
           <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[44%] lg:flex-col lg:justify-between lg:py-24">
             <div>
-              <LocalTime place={PROFILE.location} timeZone={PROFILE.timezone} />
-              <h1 className="mt-6 font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+              <div className="enter" style={{ animationDelay: "0ms" }}>
+                <LocalTime place={PROFILE.location} timeZone={PROFILE.timezone} />
+              </div>
+              <h1 style={{ animationDelay: "80ms" }} className="enter mt-6 font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
                 <Link href="/">
                   <ScrambleText text={PROFILE.name} />
                 </Link>
               </h1>
-              <p className="mt-3 text-lg font-medium text-foreground sm:text-xl">{PROFILE.title}</p>
-              <p className="mt-4 max-w-xs leading-normal">{PROFILE.tagline}</p>
-              <SectionNav />
+              <p style={{ animationDelay: "180ms" }} className="enter mt-3 text-lg font-medium text-foreground sm:text-xl">
+                {PROFILE.title}
+              </p>
+              <p style={{ animationDelay: "280ms" }} className="enter mt-4 max-w-xs leading-normal">
+                {PROFILE.tagline}
+              </p>
+              <div className="enter" style={{ animationDelay: "380ms" }}>
+                <SectionNav />
+              </div>
             </div>
-            <ul className="mt-8 flex items-center gap-5" aria-label="Elsewhere">
+            <ul style={{ animationDelay: "480ms" }} className="enter mt-8 flex items-center gap-5" aria-label="Elsewhere">
               {socials.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
@@ -88,12 +96,16 @@ export default function HomePage() {
 
           <main id="content" className="pt-20 lg:w-[56%] lg:py-24">
             <section id="about" aria-label="About me" className="mb-20 scroll-mt-16 lg:mb-32 lg:scroll-mt-24">
-              <SectionHeading index={1}>About</SectionHeading>
-              <Reveal className="space-y-4">
-                {PROFILE.about.map((p) => (
-                  <p key={p.slice(0, 24)}>{p}</p>
+              <div className="enter" style={{ animationDelay: "200ms" }}>
+                <SectionHeading index={1}>About</SectionHeading>
+              </div>
+              <div className="space-y-4">
+                {PROFILE.about.map((p, i) => (
+                  <p key={p.slice(0, 24)} className="enter" style={{ animationDelay: `${300 + i * 120}ms` }}>
+                    {p}
+                  </p>
                 ))}
-              </Reveal>
+              </div>
             </section>
 
             <section id="experience" aria-label="Experience" className="mb-20 scroll-mt-16 lg:mb-32 lg:scroll-mt-24">
