@@ -17,11 +17,11 @@ export const featuredProjects: Project[] = [
     demo: "https://crag-policy-unesa.streamlit.app/",
   },
   {
-    title: "Credit Risk Scoring",
+    title: "Finance Assistant Bot",
     description:
-      "Default prediction on 307,511 Home Credit applicants from seven tables. SQL features, a WoE scorecard against LightGBM (test AUC 0.752 vs 0.784), and an approval cutoff chosen by expected profit, with SHAP reasons per applicant.",
-    tags: ["DuckDB", "LightGBM", "FastAPI", "Docker"],
-    repo: "https://github.com/nopal-fz/Credit-Risk-Scoring",
+      "Telegram bot that records income and spending from plain chat such as “makan 45rb” or “gajian 5jt”: it detects the amount, category and type, asks before saving, and takes a one-word category fix. Monthly budgets with alerts, scheduled reports, a FastAPI dashboard, and an MCP server so AI agents can query the data.",
+    tags: ["Telegram", "FastAPI", "MCP", "Groq"],
+    repo: "https://github.com/nopal-fz/Finance-Assistant-Bot",
   },
   {
     title: "A/B Test: Email Campaign",
@@ -40,10 +40,10 @@ export const otherProjects: Project[] = [
     repo: "https://github.com/nopal-fz/AI-Research-Agent",
   },
   {
-    title: "Finance Assistant Bot",
-    description: "Telegram expense tracker with a web dashboard and an MCP server",
+    title: "Credit Risk Scoring",
+    description: "Home Credit default model: WoE scorecard vs LightGBM, cutoff set by expected profit",
     tags: [],
-    repo: "https://github.com/nopal-fz/Finance-Assistant-Bot",
+    repo: "https://github.com/nopal-fz/Credit-Risk-Scoring",
   },
   {
     title: "Sentiment Shadow Deployment",
