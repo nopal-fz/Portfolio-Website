@@ -147,6 +147,12 @@ export default function HomePage() {
 
             <footer className="pb-16 font-mono text-xs text-muted sm:pb-0">
               © 2026 {PROFILE.name} · built with Next.js, deployed on Vercel
+              <span className="mt-2 block">
+                Learning notes:{" "}
+                <a href="https://ai-engineer-handbook-eight.vercel.app" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-colors hover:text-accent">
+                  AI Engineer Handbook
+                </a>
+              </span>
             </footer>
           </main>
         </div>
