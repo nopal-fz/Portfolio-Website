@@ -22,6 +22,7 @@ export const featuredProjects: Project[] = [
       "Flags which Indonesian provinces are likely to see an unusual food price jump in the next two weeks. 1.6 million prices scraped from Bank Indonesia's PIHPS, with Lebaran survey pauses and typos flagged instead of dropped. Spike thresholds set per commodity, evaluated year by year: LightGBM PR-AUC 0.150 against 0.065 for a momentum baseline, at a 2–4% base rate. Refreshed every working day.",
     tags: ["Scraping", "LightGBM", "Prefect", "FastAPI"],
     repo: "https://github.com/nopal-fz/Food-Price-Early-Warning",
+    demo: "https://food-price-early-warning.streamlit.app/",
   },
   {
     title: "Finance Assistant Bot",
